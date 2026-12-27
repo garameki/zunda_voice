@@ -46,7 +46,7 @@ voices = {
     "prefix_hourly": "ただいまより",
     "prefix_now": "ただいまの時刻は",
     "suffix_hourly_pre": "をお知らせします",
-    "suffix_now": "です",
+    "suffix_now": "なのだ",
     "po": "ぽ",
     "poon": "ぽーん",
 }
