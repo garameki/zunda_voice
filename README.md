@@ -41,3 +41,8 @@ python generate.py
 本スクリプトで生成した音声データを利用・配布する場合は、VOICEVOXおよびキャラクターの利用規約に従い、クレジット表記を行ってください。
 
 * **音声合成**: `VOICEVOX:ずんだもん`
+
+
+# 画像はここで用意
+https://oov.github.io/psdtool/
+https://tachie.net/w/sC90rhbReJ
