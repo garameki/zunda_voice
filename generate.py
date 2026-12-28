@@ -33,18 +33,20 @@ import os
 import urllib.parse
 import urllib.request
 
-charaname = "whitecul"
-# 出力先フォルダ（スクリプトと同じ場所に raw_voices フォルダを作成）
-OUT_DIR = "raw_voices/"+charaname
-os.makedirs(OUT_DIR, exist_ok=True)
-
 # ずんだもん（ノーマル）のスタイルID = 3
 #• WhiteCUL（ノーマル）: 23
 #• WhiteCUL（たのしい）: 24
 #• WhiteCUL（かなしい）: 25
 #• WhiteCUL（びえーん）: 26
-
 SPEAKER_ID = 24
+charaname = "whitecul"
+
+# 出力先フォルダ（スクリプトと同じ場所に raw_voices フォルダを作成）
+# スクリプト自身の場所を基準にする
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(BASE_DIR, "raw_voices", charaname)
+os.makedirs(OUT_DIR, exist_ok=True)
+
 BASE_URL = "http://127.0.0.1:50021"
 
 # 生成する88個のリスト（ファイル名: 読み上げテキスト）
@@ -64,7 +66,7 @@ for m in range(60):
     voices[f"m{m:02d}"] = f"{m}分"
 
 # 0秒〜59秒（60個）
-for m in range(60):
+for s in range(60):
     voices[f"s{s:02d}"] = f"{m}秒"
 
 def synthesize(text: str, filepath: str):
@@ -99,3 +101,4 @@ for name, text in voices.items():
     print(f"生成完了: {name}.wav ({text})")
 
 print("すべての音声ファイルの生成が完了しました！")
+
