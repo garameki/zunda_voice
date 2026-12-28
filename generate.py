@@ -67,7 +67,7 @@ for m in range(60):
 
 # 0秒〜59秒（60個）
 for s in range(60):
-    voices[f"s{s:02d}"] = f"{m}秒"
+    voices[f"s{s:02d}"] = f"{s}秒"
 
 def synthesize(text: str, filepath: str):
     # 1. 音声合成用のクエリを作成
