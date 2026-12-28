@@ -43,21 +43,23 @@ BASE_URL = "http://127.0.0.1:50021"
 
 # 生成する88個のリスト（ファイル名: 読み上げテキスト）
 voices = {
-    "prefix_hourly": "ただいまより",
-    "prefix_now": "ただいまの時刻は",
-    "suffix_hourly_pre": "をお知らせします",
-    "suffix_now": "なのだ",
-    "po": "ぽ",
-    "poon": "ぽーん",
+    "greet": "よばれてとびでてじゃじゃじゃじゃーん。ごしゅじんさま、ごようでしょうか？"
+    "suffix_set": "にせっとしました。３，２，１、すたーと！",
+    "goodbye": "ようがないならかえります。またいつでもよんでください。",
+    "notice": "あー、ごしゅじんさま、ごしゅじんさま、じかんでございます。じかんでございます。",
 }
 
 # 0時〜23時（24個）
 for h in range(24):
-    voices[f"h{h:02d}"] = f"{h}時"
+    voices[f"h{h:02d}"] = f"{h}時間"
 
 # 0分〜59分（60個）
 for m in range(60):
     voices[f"m{m:02d}"] = f"{m}分"
+
+# 0秒〜59秒（60個）
+for m in range(60):
+    voices[f"m{m:02d}"] = f"{m}秒"
 
 def synthesize(text: str, filepath: str):
     # 1. 音声合成用のクエリを作成
