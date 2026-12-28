@@ -40,6 +40,7 @@ import urllib.request
 #• WhiteCUL（びえーん）: 26
 SPEAKER_ID = 24
 charaname = "whitecul"
+fileprefix = "cul_"
 
 # 出力先フォルダ（スクリプトと同じ場所に raw_voices フォルダを作成）
 # スクリプト自身の場所を基準にする
@@ -51,23 +52,23 @@ BASE_URL = "http://127.0.0.1:50021"
 
 # 生成する88個のリスト（ファイル名: 読み上げテキスト）
 voices = {
-    "greet": "よばれてとびでてじゃじゃじゃじゃーん。ごしゅじんさま、ごようでしょうか？",
-    "suffix_set": "にせっとしました。３，２，１、すたーと！",
-    "goodbye": "ようがないならかえります。またいつでもよんでください。",
-    "notice": "あー、ごしゅじんさま、ごしゅじんさま、じかんでございます。じかんでございます。",
+    fileprefix+"greet": "よばれてとびでてじゃじゃじゃじゃーん。ごしゅじんさま、ごようでしょうか？",
+    fileprefix+"suffix_set": "にせっとしました。３，２，１、すたーと！",
+    fileprefix+"goodbye": "ようがないならかえります。またいつでもよんでください。",
+    fileprefix+"notice": "あー、ごしゅじんさま、ごしゅじんさま、じかんでございます。じかんでございます。",
 }
 
 # 0時〜23時（24個）
 for h in range(24):
-    voices[f"h{h:02d}"] = f"{h}じかん"
+    voices[fileprefix+f"h{h:02d}"] = f"{h}じかん"
 
 # 0分〜59分（60個）
 for m in range(60):
-    voices[f"m{m:02d}"] = f"{m}分"
+    voices[fileprefix+f"m{m:02d}"] = f"{m}分"
 
 # 0秒〜59秒（60個）
 for s in range(60):
-    voices[f"s{s:02d}"] = f"{s}秒"
+    voices[fileprefix+f"s{s:02d}"] = f"{s}秒"
 
 def synthesize(text: str, filepath: str):
     # 1. 音声合成用のクエリを作成
